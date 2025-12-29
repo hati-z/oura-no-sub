@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Oura</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- SVG Gradients Definition -->
+    <svg class="svg-defs">
+        <defs>
+            <linearGradient id="grad-readiness" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:var(--ready-grad-start)" />
+                <stop offset="100%" style="stop-color:var(--ready-grad-end)" />
+            </linearGradient>
+            <linearGradient id="grad-sleep" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:var(--sleep-grad-start)" />
+                <stop offset="100%" style="stop-color:var(--sleep-grad-end)" />
+            </linearGradient>
+            <linearGradient id="grad-activity" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:var(--activity-grad-start)" />
+                <stop offset="100%" style="stop-color:var(--activity-grad-end)" />
+            </linearGradient>
+        </defs>
+    </svg>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="date-header">
+            <button class="nav-icon" id="prev-day">‹</button>
+            <div class="date-trigger" id="date-trigger">
+                <span class="today-label" id="day-label">TODAY</span>
+                <span class="date-value" id="date-value">Dec 23</span>
+            </div>
+            <button class="nav-icon" id="next-day">›</button>
+
+            <!-- Calendar Popup -->
+            <div class="calendar-popup" id="calendar-popup">
+                <div class="cal-header">
+                    <button id="cal-prev-month">‹</button>
+                    <span id="cal-month-year">December 2025</span>
+                    <button id="cal-next-month">›</button>
+                </div>
+                <div class="cal-days-header">
+                    <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+                </div>
+                <div class="cal-grid" id="cal-grid">
+                    <!-- Days injected by JS -->
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Dashboard -->
+        <div class="scroll-content" id="dashboard-scroll">
+
+            <!-- Three Pillars + 1 HR Pill -->
+            <div class="pillars-container">
+                <!-- Readiness -->
+                <div class="pillar readiness" onclick="app.showDetail('readiness')">
+                    <div class="ring-container">
+                        <div class="ring-score" id="dash-ready-score">--</div>
+                        <svg class="ring-svg" viewBox="0 0 100 100">
+                            <circle class="ring-bg" cx="50" cy="50" r="45"></circle>
+                            <circle class="ring-val" id="ring-ready-val" cx="50" cy="50" r="45"></circle>
+                        </svg>
+                    </div>
+                    <span class="pillar-label">Readiness</span>
+                </div>
+
+                <!-- Sleep -->
+                <div class="pillar sleep" onclick="app.showDetail('sleep')">
+                    <div class="ring-container">
+                        <div class="ring-score" id="dash-sleep-score">--</div>
+                        <svg class="ring-svg" viewBox="0 0 100 100">
+                            <circle class="ring-bg" cx="50" cy="50" r="45"></circle>
+                            <circle class="ring-val" id="ring-sleep-val" cx="50" cy="50" r="45"></circle>
+                        </svg>
+                    </div>
+                    <span class="pillar-label">Sleep</span>
+                </div>
+
+                <!-- Activity -->
+                <div class="pillar activity" onclick="app.showDetail('activity')">
+                    <div class="ring-container">
+                        <div class="ring-score" id="dash-activity-score">--</div>
+                        <svg class="ring-svg" viewBox="0 0 100 100">
+                            <circle class="ring-bg" cx="50" cy="50" r="45"></circle>
+                            <circle class="ring-val" id="ring-activity-val" cx="50" cy="50" r="45"></circle>
+                        </svg>
+                    </div>
+                    <span class="pillar-label">Activity</span>
+                </div>
+            </div>
+
+            <!-- HR 24h Pill (Fourth Pillar Equivalent) -->
+            <div class="card hr-card" onclick="app.showDetail('heartrate')">
+                <div class="hr-card-header">
+                    <h3>24h Heart Rate</h3>
+                    <span class="hr-live" id="dash-hr-avg">-- bpm</span>
+                </div>
+                <div style="height: 60px; width: 100%;">
+                    <canvas id="dash-hr-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Summary Card -->
+            <div class="card">
+                <h3>Daily Summary</h3>
+                <p class="summary-text" id="daily-summary">
+                    Data loaded.
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Fake Nav Bar -->
+        <nav class="bottom-tab-bar">
+            <button class="tab-btn active">
+                <div class="tab-icon"></div>
+                Home
+            </button>
+            <button class="tab-btn">
+                <div class="tab-icon" style="background-color: #333"></div>
+                Vitals
+            </button>
+            <button class="tab-btn">
+                <div class="tab-icon" style="background-color: #333"></div>
+                My Health
+            </button>
+        </nav>
+
+
+        <!-- Detail Overlay: Sleep -->
+        <div class="detail-view" id="detail-sleep">
+            <div class="detail-header">
+                <button class="back-button" onclick="app.hideDetail('sleep')">✕</button>
+                <div class="detail-title">Sleep</div>
+            </div>
+            <div class="detail-scroll">
+                <div class="hero-score-container">
+                    <div class="hero-score" id="sleep-hero-score">--</div>
+                    <div class="hero-label">Sleep Score</div>
+                </div>
+
+                <!-- 1. Key Metrics Block -->
+                <div class="card">
+                    <h3>Key Metrics</h3>
+                    <div id="sleep-contributors"></div>
+                </div>
+
+                <!-- 2. Details Block (Hypnogram + Pie) -->
+                <div class="chart-wrapper">
+                    <div class="chart-label">Sleep Stages</div>
+                    <div style="height: 180px; width: 100%;">
+                        <canvas id="chart-hypno"></canvas>
+                    </div>
+                </div>
+
+                <div class="card" style="display: flex; flex-direction: column; align-items: center;">
+                    <h3>Stages Distribution</h3>
+                    <div style="height: 200px; width: 200px; position: relative;">
+                        <canvas id="chart-stages-pie"></canvas>
+                    </div>
+                </div>
+
+                <!-- 3. Other Metrics (Vitals moved up, HR/HRV split at bottom) -->
+                <div class="card">
+                    <h3>Vitals</h3>
+                    <div class="stats-grid" id="sleep-vitals-grid">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <div class="chart-wrapper">
+                    <div class="chart-header-row">
+                        <div class="chart-label">Heart Rate</div>
+                        <div class="chart-stat-val" id="sleep-chart-avg-hr">-- bpm</div>
+                    </div>
+                    <div style="height: 150px; width: 100%;">
+                        <canvas id="chart-sleep-hr"></canvas>
+                    </div>
+                </div>
+
+                <div class="chart-wrapper">
+                    <div class="chart-header-row">
+                        <div class="chart-label">HRV</div>
+                        <div class="chart-stat-val" id="sleep-chart-avg-hrv">-- ms</div>
+                    </div>
+                    <div style="height: 150px; width: 100%;">
+                        <canvas id="chart-sleep-hrv"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detail Overlay: Activity -->
+        <div class="detail-view" id="detail-activity">
+            <div class="detail-header">
+                <button class="back-button" onclick="app.hideDetail('activity')">✕</button>
+                <div class="detail-title">Activity</div>
+            </div>
+            <div class="detail-scroll">
+                <div class="hero-score-container">
+                    <div class="hero-score" id="activity-hero-score">--</div>
+                    <div class="hero-label">Activity Score</div>
+                </div>
+
+                <div class="chart-wrapper">
+                    <div class="chart-label">Daily Movement</div>
+                    <div style="height: 200px; width: 100%;">
+                        <canvas id="chart-activity"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Stats</h3>
+                    <div id="activity-stats"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detail Overlay: Readiness -->
+        <div class="detail-view" id="detail-readiness">
+            <div class="detail-header">
+                <button class="back-button" onclick="app.hideDetail('readiness')">✕</button>
+                <div class="detail-title">Readiness</div>
+            </div>
+            <div class="detail-scroll">
+                <div class="hero-score-container">
+                    <div class="hero-score" id="readiness-hero-score">--</div>
+                    <div class="hero-label">Readiness Score</div>
+                </div>
+
+                <div class="card">
+                    <h3>Readiness Contributors</h3>
+                    <div id="readiness-contributors"></div>
+                </div>
+
+                <div class="card">
+                    <h3>Stats</h3>
+                    <div id="readiness-stats"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Detail Overlay: Heart Rate -->
+        <div class="detail-view" id="detail-heartrate">
+            <div class="detail-header">
+                <button class="back-button" onclick="app.hideDetail('heartrate')">✕</button>
+                <div class="detail-title">Heart Rate</div>
+            </div>
+            <div class="detail-scroll">
+                <div class="hero-score-container">
+                    <div class="hero-score" id="hr-hero-val">--</div>
+                    <div class="hero-label">Avg BPM Today</div>
+                </div>
+
+                <div class="chart-wrapper">
+                    <div class="chart-label">24h Heart Rate Graph</div>
+                    <div style="height: 250px; width: 100%;">
+                        <canvas id="chart-24h-hr"></canvas>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h3>Stats</h3>
+                    <div class="contributor-row">
+                        <span class="contributor-label">Low</span>
+                        <span class="contributor-value" id="hr-min">--</span>
+                    </div>
+                    <div class="contributor-row">
+                        <span class="contributor-label">High</span>
+                        <span class="contributor-value" id="hr-max">--</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Chart.js 4.x -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+
+</html>
