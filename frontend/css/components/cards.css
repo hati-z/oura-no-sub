@@ -1,0 +1,111 @@
+.card {
+    background-color: var(--card-bg);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 16px;
+    /* Reset button styles if used as a button */
+    border: none;
+    text-align: left;
+    width: 100%;
+    cursor: pointer;
+    font-family: inherit;
+    color: inherit;
+    outline: none;
+    display: block;
+}
+
+.card h3 {
+    font-size: 1.1rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: var(--text-primary);
+}
+
+.summary-text {
+    font-size: 1rem;
+    line-height: 1.5;
+    color: var(--text-secondary);
+}
+
+/* Contributors Bars */
+.contributor-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.contributor-label {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    flex: 1;
+}
+
+.contributor-bar-bg {
+    width: 100px;
+    height: 6px;
+    background-color: #333;
+    border-radius: 3px;
+    margin-left: 10px;
+    position: relative;
+}
+
+.contributor-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background-color: var(--text-secondary);
+}
+
+.contributor-bar-fill.good {
+    background-color: var(--ready-base);
+}
+
+.contributor-bar-fill.ok {
+    background-color: var(--sleep-base);
+}
+
+.contributor-bar-fill.bad {
+    background-color: #E74C3C;
+}
+
+.contributor-value {
+    width: 40px;
+    text-align: right;
+    font-size: 0.85rem;
+    color: var(--text-secondary);
+}
+
+/* Stats Grid used in cards */
+.stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.stat-box {
+    background-color: #2C2C2E;
+    border-radius: 12px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+}
+
+.stat-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 5px;
+}
+
+.stat-val {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.stat-sub {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-left: 2px;
+}

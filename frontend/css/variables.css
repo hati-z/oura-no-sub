@@ -1,0 +1,22 @@
+:root {
+    --bg-color: #000000;
+    --card-bg: #1C1C1E;
+    --text-primary: #FFFFFF;
+    --text-secondary: #8E8E93;
+    --divider: #2C2C2E;
+
+    /* Oura Colors */
+    --ready-base: #2ECC71;
+    --ready-grad-start: #2ECC71;
+    --ready-grad-end: #27AE60;
+
+    --sleep-base: #3498DB;
+    --sleep-grad-start: #3498DB;
+    --sleep-grad-end: #8E44AD;
+
+    --activity-base: #E67E22;
+    --activity-grad-start: #E67E22;
+    --activity-grad-end: #D35400;
+
+    --font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}

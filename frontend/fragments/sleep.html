@@ -1,0 +1,59 @@
+<div class="detail-header">
+    <button class="back-button" onclick="app.hideDetail('sleep')">✕</button>
+    <div class="detail-title">Sleep</div>
+</div>
+<div class="detail-scroll">
+    <div class="hero-score-container">
+        <div class="hero-score" id="sleep-hero-score">--</div>
+        <div class="hero-label">Sleep Score</div>
+    </div>
+
+    <!-- 1. Key Metrics Block -->
+    <div class="card">
+        <h3>Key Metrics</h3>
+        <div id="sleep-contributors"></div>
+    </div>
+
+    <!-- 2. Details Block (Hypnogram + Pie) -->
+    <div class="chart-wrapper">
+        <div class="chart-label">Sleep Stages</div>
+        <div style="height: 180px; width: 100%;">
+            <canvas id="chart-hypno"></canvas>
+        </div>
+    </div>
+
+    <div class="card" style="display: flex; flex-direction: column; align-items: center;">
+        <h3>Stages Distribution</h3>
+        <div style="height: 200px; width: 200px; position: relative;">
+            <canvas id="chart-stages-pie"></canvas>
+        </div>
+    </div>
+
+    <!-- 3. Other Metrics (Vitals moved up, HR/HRV split at bottom) -->
+    <div class="card">
+        <h3>Vitals</h3>
+        <div class="stats-grid" id="sleep-vitals-grid">
+            <!-- Filled by JS -->
+        </div>
+    </div>
+
+    <div class="chart-wrapper">
+        <div class="chart-header-row">
+            <div class="chart-label">Heart Rate</div>
+            <div class="chart-stat-val" id="sleep-chart-avg-hr">-- bpm</div>
+        </div>
+        <div style="height: 150px; width: 100%;">
+            <canvas id="chart-sleep-hr"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-wrapper">
+        <div class="chart-header-row">
+            <div class="chart-label">HRV</div>
+            <div class="chart-stat-val" id="sleep-chart-avg-hrv">-- ms</div>
+        </div>
+        <div style="height: 150px; width: 100%;">
+            <canvas id="chart-sleep-hrv"></canvas>
+        </div>
+    </div>
+</div>

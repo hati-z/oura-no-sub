@@ -1,0 +1,22 @@
+<div class="detail-header">
+    <button class="back-button" onclick="app.hideDetail('activity')">✕</button>
+    <div class="detail-title">Activity</div>
+</div>
+<div class="detail-scroll">
+    <div class="hero-score-container">
+        <div class="hero-score" id="activity-hero-score">--</div>
+        <div class="hero-label">Activity Score</div>
+    </div>
+
+    <div class="chart-wrapper">
+        <div class="chart-label">Daily Movement</div>
+        <div style="height: 200px; width: 100%;">
+            <canvas id="chart-activity"></canvas>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Stats</h3>
+        <div id="activity-stats"></div>
+    </div>
+</div>

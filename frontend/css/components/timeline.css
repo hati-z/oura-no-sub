@@ -1,0 +1,92 @@
+.timeline-card {
+    margin-bottom: 20px;
+}
+
+.vertical-timeline-container {
+    display: flex;
+    gap: 15px;
+    height: 400px;
+    margin-top: 15px;
+    padding-bottom: 10px;
+}
+
+.timeline-labels-vertical {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: #888;
+    font-size: 0.75rem;
+    width: 35px;
+    text-align: right;
+}
+
+.timeline-wrapper {
+    flex: 1;
+    position: relative;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 8px;
+    overflow: hidden;
+    /* For segments */
+}
+
+.timeline-bar-vertical {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    width: 100%;
+}
+
+.timeline-segment {
+    width: 100%;
+    flex: 1;
+    /* Each 5min segment takes equal height */
+    min-height: 0;
+}
+
+/* Activity level colors - using width for intensity in vertical mode if they're stacked */
+/* Actually, let's keep it simple: height is time, color/opacity is intensity */
+.timeline-segment.level-0 {
+    background: transparent;
+}
+
+.timeline-segment.level-1 {
+    background: #34495E;
+    opacity: 0.3;
+}
+
+.timeline-segment.level-2 {
+    background: #F39C12;
+    opacity: 0.6;
+}
+
+.timeline-segment.level-3 {
+    background: #E67E22;
+    opacity: 0.8;
+}
+
+.timeline-segment.level-4 {
+    background: #E74C3C;
+}
+
+/* Sleep markers - horizontal lines now */
+.timeline-event {
+    position: absolute;
+    left: 0;
+    right: 0;
+    border-top: 1px dashed rgba(255, 255, 255, 0.6);
+    pointer-events: none;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+}
+
+.timeline-event-label {
+    background: rgba(0, 0, 0, 0.85);
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.7rem;
+    color: #fff;
+    white-space: nowrap;
+    margin-left: 10px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}

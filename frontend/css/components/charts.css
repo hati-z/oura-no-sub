@@ -1,0 +1,22 @@
+.chart-wrapper {
+    margin-bottom: 25px;
+}
+
+.chart-label {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+}
+
+.chart-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.chart-stat-val {
+    font-size: 0.9rem;
+    color: var(--text-primary);
+    font-weight: 600;
+}

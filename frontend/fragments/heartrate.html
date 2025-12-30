@@ -1,0 +1,29 @@
+<div class="detail-header">
+    <button class="back-button" onclick="app.hideDetail('heartrate')">✕</button>
+    <div class="detail-title">Heart Rate</div>
+</div>
+<div class="detail-scroll">
+    <div class="hero-score-container">
+        <div class="hero-score" id="hr-hero-val">--</div>
+        <div class="hero-label">Avg BPM Today</div>
+    </div>
+
+    <div class="chart-wrapper">
+        <div class="chart-label">24h Heart Rate Graph</div>
+        <div style="height: 250px; width: 100%;">
+            <canvas id="chart-24h-hr"></canvas>
+        </div>
+    </div>
+
+    <div class="card">
+        <h3>Stats</h3>
+        <div class="contributor-row">
+            <span class="contributor-label">Low</span>
+            <span class="contributor-value" id="hr-min">--</span>
+        </div>
+        <div class="contributor-row">
+            <span class="contributor-label">High</span>
+            <span class="contributor-value" id="hr-max">--</span>
+        </div>
+    </div>
+</div>
