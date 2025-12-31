@@ -1,2 +1,9 @@
 data/
 *.code-workspace
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Log files
+*.log

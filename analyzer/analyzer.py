@@ -68,7 +68,11 @@ class OuraAnalyzer:
 
     def initialize(self):
         """Loads all data from CSV files."""
-        print(f"Loading data from {self.data_path}...")
+        self.reload()
+
+    def reload(self):
+        """Clears and reloads all data from CSV files."""
+        print(f"Reloading data from {self.data_path}...")
         self.sleep_data = self._load_sleep_data()
         self.activity_data = self._load_activity_data()
         self.readiness_data = self._load_readiness_data()

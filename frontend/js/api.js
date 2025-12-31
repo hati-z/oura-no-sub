@@ -33,5 +33,11 @@ export const api = {
         const res = await fetch(`/api/heartrate?date_str=${dateStr}`);
         if (!res.ok) throw new Error('Failed to fetch heart rate');
         return await res.json();
+    },
+
+    reloadData: async () => {
+        const res = await fetch('/api/reload', { method: 'POST' });
+        if (!res.ok) throw new Error('Failed to reload data');
+        return await res.json();
     }
 };

@@ -37,6 +37,12 @@ def get_available_days():
     """Returns list of days (YYYY-MM-DD) that have valid data."""
     return analyzer.get_valid_days()
 
+@app.post("/api/reload")
+def reload_data():
+    """Triggers a reload of the analyzer data."""
+    analyzer.reload()
+    return {"message": "Data reloaded successfully"}
+
 @app.get("/api/summary")
 def get_summary(date_str: str):
     try:

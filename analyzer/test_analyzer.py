@@ -2,7 +2,7 @@ import unittest
 import os
 from unittest.mock import patch, mock_open
 from datetime import date
-from analyzer import OuraAnalyzer, DailySleep, DailyActivity
+from analyzer.analyzer import OuraAnalyzer, DailySleep, DailyActivity
 
 class TestOuraAnalyzer(unittest.TestCase):
     def setUp(self):
@@ -85,6 +85,67 @@ class TestOuraAnalyzer(unittest.TestCase):
         """Test _safe_int and _safe_float helpers implicitly via data loading."""
         # This is covered by data loading tests if they encounter empty strings
         pass
+
+    @patch("os.path.exists", return_value=True)
+    def test_reload_functionality(self, mock_exists):
+        """Test that the reload method clears old data and loads new data."""
+
+        # --- Initial Load ---
+        initial_sleep_content = "id;day;timestamp;score;contributors\nscore_id_1;2023-01-01;TS;85;{}\n"
+        initial_sleepmodel_content = "id;day;bedtime_end\nmodel_id_1;2023-01-01;TS\n"
+        initial_activity_content = "id;day;timestamp;score;steps;contributors\nact_1;2023-01-01;TS;90;5000;{}\n"
+
+        mock_files_initial = {
+            "dailysleep.csv": mock_open(read_data=initial_sleep_content),
+            "sleepmodel.csv": mock_open(read_data=initial_sleepmodel_content),
+            "dailyactivity.csv": mock_open(read_data=initial_activity_content),
+            "dailyspo2.csv": mock_open(read_data=""),
+        }
+
+        def side_effect_initial(filename, *args, **kwargs):
+            for key, mocked_file in mock_files_initial.items():
+                if key in filename:
+                    return mocked_file.return_value
+            return mock_open(read_data="").return_value
+
+        with patch("builtins.open", side_effect=side_effect_initial):
+            self.analyzer.initialize()
+
+        # Assert initial state
+        self.assertEqual(len(self.analyzer.sleep_data), 1)
+        self.assertEqual(self.analyzer.sleep_data[0].score, 85)
+        self.assertEqual(len(self.analyzer.activity_data), 1)
+        self.assertEqual(self.analyzer.activity_data[0].steps, 5000)
+
+        # --- Reload ---
+        reloaded_sleep_content = "id;day;timestamp;score;contributors\nscore_id_2;2023-01-02;TS;95;{}\n"
+        reloaded_sleepmodel_content = "id;day;bedtime_end\nmodel_id_2;2023-01-02;TS\n"
+        reloaded_activity_content = "id;day;timestamp;score;steps;contributors\nact_2;2023-01-02;TS;99;15000;{}\n"
+
+        mock_files_reloaded = {
+            "dailysleep.csv": mock_open(read_data=reloaded_sleep_content),
+            "sleepmodel.csv": mock_open(read_data=reloaded_sleepmodel_content),
+            "dailyactivity.csv": mock_open(read_data=reloaded_activity_content),
+            "dailyspo2.csv": mock_open(read_data=""),
+        }
+
+        def side_effect_reloaded(filename, *args, **kwargs):
+            for key, mocked_file in mock_files_reloaded.items():
+                if key in filename:
+                    return mocked_file.return_value
+            return mock_open(read_data="").return_value
+
+        with patch("builtins.open", side_effect=side_effect_reloaded):
+            self.analyzer.reload()
+
+        # Assert reloaded state
+        self.assertEqual(len(self.analyzer.sleep_data), 1)
+        self.assertEqual(self.analyzer.sleep_data[0].score, 95)
+        self.assertEqual(self.analyzer.sleep_data[0].day, "2023-01-02")
+        self.assertEqual(len(self.analyzer.activity_data), 1)
+        self.assertEqual(self.analyzer.activity_data[0].steps, 15000)
+        self.assertEqual(self.analyzer.activity_data[0].day, "2023-01-02")
+
 
 if __name__ == '__main__':
     unittest.main()
