@@ -178,6 +178,26 @@ const app = {
 
     hideDetail: (type) => {
         document.getElementById(`detail-${type}`).classList.remove('active');
+    },
+
+    reloadData: async () => {
+        console.log('Reloading data...');
+        try {
+            await api.reloadData();
+            app.validDays = await api.fetchValidDays();
+
+            if (app.validDays && app.validDays.length > 0) {
+                app.currentDayIndex = app.validDays.length - 1;
+                app.setDateByIndex(app.currentDayIndex);
+                app.calendar.setValidDays(app.validDays);
+                app.calendar.render();
+            } else {
+                console.error("No valid days found after reload.");
+                document.getElementById('date-value').textContent = "No Data";
+            }
+        } catch (e) {
+            console.error('Failed to reload data:', e);
+        }
     }
 };
 
