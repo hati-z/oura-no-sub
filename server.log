@@ -1,0 +1,444 @@
+/Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/server/main.py:48: DeprecationWarning: 
+        on_event is deprecated, use lifespan event handlers instead.
+
+        Read more about it in the
+        [FastAPI docs for Lifespan Events](https://fastapi.tiangolo.com/advanced/events/).
+        
+  @app.on_event("startup")
+INFO:     Started server process [86354]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+Initializing Analyzer...
+Found legacy data at /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/data
+Loading data from /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/data/App Data...
+Loaded 4 sleep records.
+Loaded 6 activity records.
+Loaded 4 readiness records.
+Loaded HR data for 5 days.
+Found uploaded data at /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data
+Loading data from /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data...
+Loaded 0 sleep records.
+Loaded 6 activity records.
+Loaded 4 readiness records.
+Loaded HR data for 0 days.
+INFO:     127.0.0.1:64872 - "POST /api/upload HTTP/1.1" 200 OK
+Found uploaded data at /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data
+Loading data from /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data...
+Loaded 4 sleep records.
+Loaded 6 activity records.
+Loaded 4 readiness records.
+Loaded HR data for 0 days.
+INFO:     127.0.0.1:64880 - "POST /api/upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65138 - "GET /api/days HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65138 - "GET /api/summary?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65138 - "GET /api/heartrate?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65138 - "GET /api/sleep?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65138 - "GET /api/activity?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65138 - "GET /api/sleep?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65138 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65138 - "GET /static/css/upload.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65138 - "GET /api/days HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65138 - "GET /api/summary?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65138 - "GET /api/heartrate?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65138 - "GET /api/sleep?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65138 - "GET /api/activity?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65138 - "GET /api/sleep?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65155 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65155 - "GET /static/css/upload.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65158 - "GET /static/js/main.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65156 - "GET /static/css/main.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:65156 - "GET /static/css/variables.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:65155 - "GET /static/css/components/cards.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:65163 - "GET /static/css/layout.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:65162 - "GET /static/css/base.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:65164 - "GET /static/css/components/rings.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:65158 - "GET /static/css/components/charts.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:65156 - "GET /static/css/components/detail-view.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:65155 - "GET /static/css/components/calendar.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:65163 - "GET /static/css/components/timeline.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:65163 - "GET /static/js/api.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65156 - "GET /static/js/calendar.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:65158 - "GET /static/js/screens/sleep.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:65164 - "GET /static/js/screens/activity.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:65155 - "GET /static/js/ui_utils.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:65162 - "GET /static/js/screens/readiness.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:65156 - "GET /static/js/screens/heartrate.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:65156 - "GET /static/js/charts.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:65156 - "GET /api/days HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65163 - "GET /favicon.ico HTTP/1.1" 404 Not Found
+INFO:     127.0.0.1:65163 - "GET /api/summary?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65163 - "GET /api/heartrate?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65163 - "GET /api/sleep?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65163 - "GET /api/activity?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65163 - "GET /api/sleep?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65208 - "GET /api/days HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65208 - "GET /api/summary?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65208 - "GET /api/heartrate?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65208 - "GET /api/sleep?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65208 - "GET /api/activity?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65208 - "GET /api/sleep?date_str=2025-12-27 HTTP/1.1" 200 OK
+Found uploaded data at /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data
+Loading data from /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data...
+Loaded 1 sleep records.
+Loaded 2 activity records.
+Loaded 1 readiness records.
+Loaded HR data for 3 days.
+INFO:     127.0.0.1:65209 - "POST /api/upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65209 - "GET /api/summary?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65209 - "GET /api/heartrate?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65209 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65209 - "GET /api/activity?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65209 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+Found uploaded data at /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data
+Loading data from /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data...
+Loaded 4 sleep records.
+Loaded 6 activity records.
+Loaded 4 readiness records.
+Loaded HR data for 5 days.
+INFO:     127.0.0.1:65240 - "POST /api/upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65240 - "GET /api/summary?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65240 - "GET /api/heartrate?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65240 - "GET /api/sleep?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65240 - "GET /api/activity?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65240 - "GET /api/sleep?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65244 - "GET /api/days HTTP/1.1" 200 OK
+Found uploaded data at /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data
+Loading data from /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data...
+Loaded 1 sleep records.
+Loaded 2 activity records.
+Loaded 1 readiness records.
+Loaded HR data for 3 days.
+INFO:     127.0.0.1:65251 - "POST /api/upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65251 - "GET /api/summary?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65251 - "GET /api/heartrate?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65251 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65251 - "GET /api/activity?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65251 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+Found uploaded data at /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data
+Loading data from /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data...
+Loaded 4 sleep records.
+Loaded 6 activity records.
+Loaded 4 readiness records.
+Loaded HR data for 5 days.
+INFO:     127.0.0.1:65261 - "POST /api/upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65261 - "GET /api/summary?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65261 - "GET /api/heartrate?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65261 - "GET /api/sleep?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65261 - "GET /api/activity?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65261 - "GET /api/sleep?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65261 - "GET /api/summary?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65261 - "GET /api/heartrate?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65261 - "GET /api/sleep?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65261 - "GET /api/activity?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65261 - "GET /api/sleep?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65261 - "GET /api/summary?date_str=2025-12-24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65261 - "GET /api/heartrate?date_str=2025-12-24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65261 - "GET /api/sleep?date_str=2025-12-24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65261 - "GET /api/activity?date_str=2025-12-24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65261 - "GET /api/sleep?date_str=2025-12-24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65261 - "GET /api/summary?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65261 - "GET /api/heartrate?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65261 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65261 - "GET /api/activity?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65261 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+Found uploaded data at /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data
+Loading data from /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data...
+Loaded 1 sleep records.
+Loaded 2 activity records.
+Loaded 1 readiness records.
+Loaded HR data for 3 days.
+INFO:     127.0.0.1:65261 - "POST /api/upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65261 - "GET /api/summary?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65261 - "GET /api/heartrate?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65261 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65261 - "GET /api/activity?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65261 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65284 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65285 - "GET /static/js/main.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:65284 - "GET /static/css/upload.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65284 - "GET /static/js/api.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:65284 - "GET /api/days HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65284 - "GET /api/summary?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65284 - "GET /api/heartrate?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65284 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65284 - "GET /api/activity?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65284 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+Found uploaded data at /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data
+Loading data from /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data...
+Loaded 4 sleep records.
+Loaded 6 activity records.
+Loaded 4 readiness records.
+Loaded HR data for 5 days.
+INFO:     127.0.0.1:65378 - "POST /api/upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65378 - "GET /api/summary?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65378 - "GET /api/heartrate?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65378 - "GET /api/sleep?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65378 - "GET /api/activity?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65378 - "GET /api/sleep?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65378 - "GET /api/summary?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65378 - "GET /api/heartrate?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65378 - "GET /api/sleep?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65378 - "GET /api/activity?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65378 - "GET /api/sleep?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65378 - "GET /api/summary?date_str=2025-12-24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65378 - "GET /api/heartrate?date_str=2025-12-24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65378 - "GET /api/sleep?date_str=2025-12-24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65378 - "GET /api/activity?date_str=2025-12-24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65378 - "GET /api/sleep?date_str=2025-12-24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65430 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65430 - "GET /static/css/upload.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:65431 - "GET /static/js/main.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65431 - "GET /static/js/api.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:65431 - "GET /api/days HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65431 - "GET /api/summary?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65431 - "GET /api/heartrate?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65431 - "GET /api/sleep?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65431 - "GET /api/activity?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65431 - "GET /api/sleep?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65442 - "GET /api/summary?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65442 - "GET /api/heartrate?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65442 - "GET /api/sleep?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65442 - "GET /api/activity?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65442 - "GET /api/sleep?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65451 - "GET /api/summary?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65451 - "GET /api/heartrate?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65451 - "GET /api/sleep?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65451 - "GET /api/activity?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65451 - "GET /api/sleep?date_str=2025-12-27 HTTP/1.1" 200 OK
+Found uploaded data at /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data
+Loading data from /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data...
+Loaded 4 sleep records.
+Loaded 6 activity records.
+Loaded 4 readiness records.
+Loaded HR data for 5 days.
+INFO:     127.0.0.1:65475 - "POST /api/upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65475 - "GET /api/summary?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65475 - "GET /api/heartrate?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65475 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65475 - "GET /api/activity?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65475 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+Found uploaded data at /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data
+Loading data from /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data...
+Loaded 1 sleep records.
+Loaded 2 activity records.
+Loaded 1 readiness records.
+Loaded HR data for 3 days.
+INFO:     127.0.0.1:65475 - "POST /api/upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65475 - "GET /api/summary?date_str=2025-12-24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65475 - "GET /api/heartrate?date_str=2025-12-24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65475 - "GET /api/sleep?date_str=2025-12-24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65475 - "GET /api/activity?date_str=2025-12-24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65475 - "GET /api/sleep?date_str=2025-12-24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65475 - "GET /api/summary?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65475 - "GET /api/heartrate?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65475 - "GET /api/sleep?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65475 - "GET /api/activity?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65475 - "GET /api/sleep?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65475 - "GET /api/summary?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65475 - "GET /api/heartrate?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65475 - "GET /api/sleep?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65475 - "GET /api/activity?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65475 - "GET /api/sleep?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65475 - "GET /api/summary?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65475 - "GET /api/heartrate?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65475 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65475 - "GET /api/activity?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:65475 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49164 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49164 - "GET /static/css/upload.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49165 - "GET /static/js/main.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49165 - "GET /static/js/api.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49165 - "GET /api/days HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49165 - "GET /api/summary?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49165 - "GET /api/heartrate?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49165 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49165 - "GET /api/activity?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49165 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49205 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49205 - "GET /static/css/upload.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49206 - "GET /static/js/main.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49206 - "GET /api/days HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49206 - "GET /api/summary?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49206 - "GET /api/heartrate?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49206 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49206 - "GET /api/activity?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49206 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49253 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49253 - "GET /static/css/upload.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49255 - "GET /static/js/main.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49255 - "GET /static/js/api.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49255 - "GET /api/days HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49255 - "GET /api/summary?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49255 - "GET /api/heartrate?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49255 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49255 - "GET /api/activity?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49255 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49267 - "GET /static/js/main.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49267 - "GET /api/days HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49267 - "GET /api/summary?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49267 - "GET /api/heartrate?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49267 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49267 - "GET /api/activity?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49267 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49365 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49367 - "GET /static/js/main.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49365 - "GET /static/css/upload.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49365 - "GET /static/js/api.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49365 - "GET /api/days HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49365 - "GET /api/summary?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49365 - "GET /api/heartrate?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49365 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49365 - "GET /api/activity?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49365 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49365 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49365 - "GET /api/days HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49365 - "GET /api/summary?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49365 - "GET /api/heartrate?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49365 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49365 - "GET /api/activity?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49365 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49365 - "GET /api/days HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49365 - "GET /api/summary?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49365 - "GET /api/heartrate?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49365 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49365 - "GET /api/activity?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49365 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+Found uploaded data at /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data
+Loading data from /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data...
+Loaded 4 sleep records.
+Loaded 6 activity records.
+Loaded 4 readiness records.
+Loaded HR data for 5 days.
+INFO:     127.0.0.1:49369 - "POST /api/upload HTTP/1.1" 200 OK
+Found uploaded data at /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data
+Loading data from /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data...
+Loaded 1 sleep records.
+Loaded 2 activity records.
+Loaded 1 readiness records.
+Loaded HR data for 3 days.
+INFO:     127.0.0.1:49374 - "POST /api/upload HTTP/1.1" 200 OK
+Found uploaded data at /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data
+Loading data from /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data...
+Loaded 4 sleep records.
+Loaded 6 activity records.
+Loaded 4 readiness records.
+Loaded HR data for 5 days.
+INFO:     127.0.0.1:49382 - "POST /api/upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/summary?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/heartrate?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/activity?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/days HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/summary?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/heartrate?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/sleep?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/activity?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/sleep?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/summary?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/heartrate?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/sleep?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/activity?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/sleep?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/summary?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/heartrate?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/sleep?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/activity?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/sleep?date_str=2025-12-27 HTTP/1.1" 200 OK
+Found uploaded data at /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data
+Loading data from /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data...
+Loaded 4 sleep records.
+Loaded 6 activity records.
+Loaded 4 readiness records.
+Loaded HR data for 5 days.
+INFO:     127.0.0.1:49382 - "POST /api/upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/summary?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/heartrate?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/sleep?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/activity?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/sleep?date_str=2025-12-25 HTTP/1.1" 200 OK
+Found uploaded data at /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data
+Loading data from /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data...
+Loaded 1 sleep records.
+Loaded 2 activity records.
+Loaded 1 readiness records.
+Loaded HR data for 3 days.
+INFO:     127.0.0.1:49382 - "POST /api/upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/summary?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/heartrate?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/activity?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/summary?date_str=2025-12-24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/heartrate?date_str=2025-12-24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/sleep?date_str=2025-12-24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/activity?date_str=2025-12-24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/sleep?date_str=2025-12-24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/summary?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/heartrate?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/sleep?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/activity?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/sleep?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/summary?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/heartrate?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/sleep?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/activity?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/sleep?date_str=2025-12-27 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/summary?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/heartrate?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/sleep?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/activity?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/sleep?date_str=2025-12-25 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/summary?date_str=2025-12-24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/heartrate?date_str=2025-12-24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/sleep?date_str=2025-12-24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/activity?date_str=2025-12-24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/sleep?date_str=2025-12-24 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/summary?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/heartrate?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/activity?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /static/js/main.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49382 - "GET /api/days HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/summary?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/heartrate?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/activity?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49382 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49987 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49989 - "GET /static/js/main.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49987 - "GET /static/css/upload.css HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49987 - "GET /static/js/api.js HTTP/1.1" 304 Not Modified
+INFO:     127.0.0.1:49987 - "GET /api/days HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49987 - "GET /api/summary?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49987 - "GET /api/heartrate?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49987 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49987 - "GET /api/activity?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49987 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+Found uploaded data at /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data
+Loading data from /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data...
+Loaded 4 sleep records.
+Loaded 6 activity records.
+Loaded 4 readiness records.
+Loaded HR data for 5 days.
+INFO:     127.0.0.1:49994 - "POST /api/upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49994 - "GET /api/summary?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49994 - "GET /api/heartrate?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49994 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49994 - "GET /api/activity?date_str=2025-12-23 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49994 - "GET /api/sleep?date_str=2025-12-23 HTTP/1.1" 200 OK
+Found uploaded data at /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data
+Loading data from /Users/haotiz/Library/CloudStorage/GoogleDrive-haotian.us@gmail.com/My Drive/Projects/oura-no-sub/uploads/App Data...
+Loaded 1 sleep records.
+Loaded 2 activity records.
+Loaded 1 readiness records.
+Loaded HR data for 3 days.
+INFO:     127.0.0.1:49994 - "POST /api/upload HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [86354]

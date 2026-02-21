@@ -20,14 +20,31 @@ const app = {
             if (app.validDays && app.validDays.length > 0) {
                 app.currentDayIndex = app.validDays.length - 1;
                 app.setDateByIndex(app.currentDayIndex);
+                document.getElementById('upload-overlay').classList.remove('active');
             } else {
-                console.error("No valid days found.");
+                console.warn("No valid days found. Showing upload overlay.");
                 document.getElementById('date-value').textContent = "No Data";
+                document.getElementById('upload-overlay').classList.add('active');
             }
 
             // UI Events
             document.getElementById('prev-day').onclick = () => app.navigateIndex(-1);
             document.getElementById('next-day').onclick = () => app.navigateIndex(1);
+
+            // Upload Events
+            const uploadBtn = document.getElementById('upload-btn');
+            const fileInput = document.getElementById('data-upload-input');
+            const uploadCta = document.getElementById('upload-cta');
+
+            const triggerFileSelect = () => fileInput.click();
+            if (uploadBtn) uploadBtn.onclick = triggerFileSelect;
+            if (uploadCta) uploadCta.onclick = triggerFileSelect;
+
+            fileInput.onchange = (e) => {
+                if (e.target.files.length > 0) {
+                    app.handleUpload(e.target.files[0]);
+                }
+            };
 
             app.calendar = new Calendar((dateStr, index) => {
                 app.currentDayIndex = index;
@@ -60,6 +77,10 @@ const app = {
     },
 
     setDateByIndex: (index) => {
+        if (!app.validDays || app.validDays.length === 0 || index < 0 || index >= app.validDays.length) {
+            console.warn("Invalid index or no data", index);
+            return;
+        }
         const dateStr = app.validDays[index];
         const parts = dateStr.split('-');
         const localDate = new Date(parts[0], parts[1] - 1, parts[2]);
@@ -71,7 +92,13 @@ const app = {
     },
 
     updateDateDisplay: () => {
-        if (!app.currentDate) return;
+        if (!app.currentDate) {
+            document.getElementById('day-label').textContent = "---";
+            document.getElementById('date-value').textContent = "No Data";
+            document.getElementById('prev-day').style.opacity = 0.3;
+            document.getElementById('next-day').style.opacity = 0.3;
+            return;
+        }
 
         document.getElementById('prev-day').style.opacity = app.currentDayIndex <= 0 ? 0.3 : 1;
         document.getElementById('next-day').style.opacity = app.currentDayIndex >= app.validDays.length - 1 ? 0.3 : 1;
@@ -89,6 +116,10 @@ const app = {
             const el = document.getElementById(`${id}-score`) || document.getElementById(id);
             if (el) el.textContent = '--';
         });
+
+        if (!app.validDays || app.validDays.length === 0 || app.currentDayIndex === -1) {
+            return;
+        }
 
         const dateStr = app.validDays[app.currentDayIndex];
 
@@ -178,6 +209,60 @@ const app = {
 
     hideDetail: (type) => {
         document.getElementById(`detail-${type}`).classList.remove('active');
+    },
+
+    handleUpload: async (file) => {
+        const statusEl = document.getElementById('upload-status');
+        const uploadBtn = document.getElementById('upload-btn');
+
+        try {
+            if (statusEl) {
+                statusEl.textContent = 'Uploading and processing...';
+                statusEl.className = 'upload-status';
+            }
+            if (uploadBtn) uploadBtn.classList.add('loading');
+
+            const result = await api.uploadData(file);
+            console.log("Upload result:", result);
+
+            if (statusEl) {
+                statusEl.textContent = 'Success! Reloading data...';
+                statusEl.classList.add('success');
+            }
+
+            // Clear file input so same file can be uploaded again
+            if (fileInput) fileInput.value = '';
+
+            // Refresh valid days and re-init UI
+            app.validDays = result.days || [];
+            if (app.calendar) app.calendar.setValidDays(app.validDays);
+
+            if (app.validDays.length > 0) {
+                app.currentDayIndex = app.validDays.length - 1;
+                app.setDateByIndex(app.currentDayIndex);
+
+                // Hide overlay after a short delay
+                setTimeout(() => {
+                    document.getElementById('upload-overlay').classList.remove('active');
+                    if (statusEl) statusEl.textContent = '';
+                }, 1000);
+            } else {
+                if (statusEl) statusEl.textContent = 'Zip processed but no valid data found in "App Data".';
+                statusEl.classList.remove('success');
+                app.currentDayIndex = -1;
+                app.currentDate = null;
+                app.updateDateDisplay();
+            }
+
+        } catch (e) {
+            console.error('Upload error:', e);
+            if (statusEl) {
+                statusEl.textContent = 'Error: ' + e.message;
+                statusEl.className = 'upload-status';
+            }
+        } finally {
+            if (uploadBtn) uploadBtn.classList.remove('loading');
+        }
     }
 };
 

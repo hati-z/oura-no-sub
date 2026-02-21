@@ -59,15 +59,37 @@ class HeartRatePoint:
     source: str
 
 class OuraAnalyzer:
-    def __init__(self, root_data_path: str):
-        self.data_path = os.path.join(root_data_path, 'App Data')
+    def __init__(self, root_data_path: str = None):
         self.sleep_data: List[DailySleep] = []
         self.activity_data: List[DailyActivity] = []
         self.readiness_data: List[DailyReadiness] = []
         self.heart_rate_data: Dict[str, List[HeartRatePoint]] = {} # day -> list of points
+        
+        if root_data_path:
+            self.set_data_path(root_data_path)
+        else:
+            self.data_path = None
+
+    def set_data_path(self, root_data_path: str):
+        """Sets the data path and points to 'App Data' subfolder."""
+        # Check if root_data_path itself is 'App Data' or contains it
+        if os.path.basename(root_data_path) == 'App Data':
+            self.data_path = root_data_path
+        else:
+            self.data_path = os.path.join(root_data_path, 'App Data')
 
     def initialize(self):
         """Loads all data from CSV files."""
+        # Explicitly clear existing data
+        self.sleep_data = []
+        self.activity_data = []
+        self.readiness_data = []
+        self.heart_rate_data = {}
+
+        if not self.data_path or not os.path.exists(self.data_path):
+            print(f"Warning: Data path {self.data_path} does not exist.")
+            return
+
         print(f"Loading data from {self.data_path}...")
         self.sleep_data = self._load_sleep_data()
         self.activity_data = self._load_activity_data()

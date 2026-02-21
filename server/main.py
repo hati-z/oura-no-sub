@@ -1,7 +1,9 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, UploadFile, File
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
+import zipfile
+import shutil
 from datetime import date
 import sys
 import os
@@ -21,16 +23,32 @@ app.add_middleware(
 )
 
 BASE_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA_PATH = os.path.join(BASE_DIR, 'data')
+UPLOADS_DIR = os.path.join(BASE_DIR, 'uploads')
+os.makedirs(UPLOADS_DIR, exist_ok=True)
 
-analyzer = OuraAnalyzer(DATA_PATH)
+# Initialize analyzer without a fixed path initially
+analyzer = OuraAnalyzer()
+
+def initialize_analyzer():
+    # Priority: 1. uploads/AppData, 2. data/AppData
+    upload_data_path = os.path.join(UPLOADS_DIR, 'App Data')
+    legacy_data_path = os.path.join(BASE_DIR, 'data')
+    
+    if os.path.exists(upload_data_path):
+        print(f"Found uploaded data at {upload_data_path}")
+        analyzer.set_data_path(UPLOADS_DIR)
+    elif os.path.exists(os.path.join(legacy_data_path, 'App Data')):
+        print(f"Found legacy data at {legacy_data_path}")
+        analyzer.set_data_path(legacy_data_path)
+    
+    analyzer.initialize()
 
 app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "frontend")), name="static")
 
 @app.on_event("startup")
 async def startup_event():
     print("Initializing Analyzer...")
-    analyzer.initialize()
+    initialize_analyzer()
 
 @app.get("/api/days")
 def get_available_days():
@@ -134,6 +152,56 @@ def get_heartrate_detail(date_str: str):
             "stats": stats
         }
     except ValueError: raise HTTPException(status_code=400, detail="Error")
+
+@app.post("/api/upload")
+async def upload_zip(file: UploadFile = File(...)):
+    if not file.filename.endswith('.zip'):
+        raise HTTPException(status_code=400, detail="Only zip files are allowed")
+    
+    # Save uploaded file
+    zip_path = os.path.join(UPLOADS_DIR, "export.zip")
+    with open(zip_path, "wb") as buffer:
+        shutil.copyfileobj(file.file, buffer)
+    
+    # Extract zip
+    try:
+        with zipfile.ZipFile(zip_path, 'r') as zip_ref:
+            # Check if it contains 'App Data'
+            has_app_data = any('App Data' in name for name in zip_ref.namelist())
+            if not has_app_data:
+                # Some exports might have 'App Data' at the root, some might be nested
+                # We'll just extract everything and let initialize_analyzer find it
+                pass
+            
+            # Clean up old extraction
+            for item in os.listdir(UPLOADS_DIR):
+                if item != 'export.zip':
+                    item_path = os.path.join(UPLOADS_DIR, item)
+                    if os.path.isdir(item_path):
+                        shutil.rmtree(item_path)
+                    else:
+                        os.remove(item_path)
+            
+            zip_ref.extractall(UPLOADS_DIR)
+            
+            # Handle potential nesting (e.g., zip contains a folder which contains 'App Data')
+            # If 'App Data' is not at root, look for it
+            if not os.path.exists(os.path.join(UPLOADS_DIR, 'App Data')):
+                for root, dirs, files in os.walk(UPLOADS_DIR):
+                    if 'App Data' in dirs:
+                        # Found it! Move its contents up or just set path to here
+                        found_path = os.path.join(root, 'App Data')
+                        target_path = os.path.join(UPLOADS_DIR, 'App Data')
+                        if found_path != target_path:
+                            shutil.move(found_path, target_path)
+                        break
+    except Exception as e:
+        raise HTTPException(status_code=500, detail=f"Failed to process zip: {str(e)}")
+    
+    # Re-initialize analyzer
+    initialize_analyzer()
+    
+    return {"status": "success", "days": analyzer.get_valid_days()}
 
 @app.get("/")
 async def read_index():

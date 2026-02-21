@@ -1,0 +1,122 @@
+.upload-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(8px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    z-index: 2000;
+}
+
+.upload-overlay.active {
+    display: flex;
+}
+
+.upload-card {
+    background: #1C1C1E;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 400px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border: 1px solid #333;
+    position: relative;
+}
+
+.upload-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    color: #8E8E93;
+    font-size: 24px;
+    cursor: pointer;
+    line-height: 1;
+    padding: 5px;
+}
+
+.upload-close:hover {
+    color: white;
+}
+
+.upload-icon {
+    width: 60px;
+    height: 60px;
+    margin: 0 auto 20px;
+    color: #3498DB;
+}
+
+.upload-card h2 {
+    margin: 0 0 10px;
+    font-size: 24px;
+    font-weight: 600;
+}
+
+.upload-card p {
+    color: #8E8E93;
+    font-size: 15px;
+    line-height: 1.4;
+    margin: 0 0 30px;
+}
+
+.btn-primary {
+    background: #3498DB;
+    color: white;
+    border: none;
+    padding: 14px 28px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.btn-primary:active {
+    transform: scale(0.96);
+}
+
+.upload-status {
+    margin-top: 20px;
+    font-size: 14px;
+    color: #E74C3C;
+}
+
+.upload-status.success {
+    color: #2ECC71;
+}
+
+.upload-trigger {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px;
+    margin-left: 10px;
+}
+
+.upload-trigger svg {
+    width: 20px;
+    height: 20px;
+}
+
+/* Loading State for header button */
+.upload-trigger.loading svg {
+    animation: rotate 1s linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

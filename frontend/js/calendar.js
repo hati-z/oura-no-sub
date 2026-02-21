@@ -27,11 +27,15 @@ export class Calendar {
     }
 
     setValidDays(days) {
+        console.log("Calendar: setValidDays", days);
         this.validDays = days;
+        if (this.isOpen) this.render();
     }
 
     setCurrentDate(date) {
+        console.log("Calendar: setCurrentDate", date);
         this.currentDate = date;
+        if (this.isOpen) this.render();
     }
 
     toggle(force) {
@@ -56,6 +60,7 @@ export class Calendar {
         const m = this.viewDate.getMonth();
         const firstDay = new Date(y, m, 1).getDay();
         const daysInMonth = new Date(y, m + 1, 0).getDate();
+        console.log(`Calendar: rendering ${y}-${m + 1}, validDays count: ${this.validDays.length}`);
 
         const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
         this.monthYearLabel.textContent = `${monthNames[m]} ${y}`;
@@ -79,6 +84,7 @@ export class Calendar {
 
             const dayIndex = this.validDays.indexOf(dateStr);
             const isValid = dayIndex !== -1;
+            if (isValid) console.log(`Calendar: marking ${dateStr} as valid`);
 
             const isSelected = this.currentDate &&
                 this.currentDate.getFullYear() === y &&
